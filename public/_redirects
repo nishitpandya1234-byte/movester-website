@@ -2,4 +2,7 @@ http://movestermoving.com/*       https://movestermoving.ca/:splat  301!
 https://movestermoving.com/*      https://movestermoving.ca/:splat  301!
 http://www.movestermoving.com/*   https://movestermoving.ca/:splat  301!
 https://www.movestermoving.com/*  https://movestermoving.ca/:splat  301!
+# Move tracker: staff app + customer pages (before the SPA catch-all)
+/t/*      /track/index.html  200
+
 /*  /index.html  200

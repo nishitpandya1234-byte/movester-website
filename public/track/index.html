@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your move with Movester</title>
+<meta name="theme-color" content="#f7f1e5">
+<link rel="icon" href="/movester-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e5;--panel:#fffdf8;--panel2:#efe7d4;--line:#e2d7c1;--tx:#161614;--tx2:#3d3a35;--mu:#6f6b65;--ac:#c8461f;--forest:#2d4a3e;--ok:#2d6a4f;--wa:#1d8f4e;--disp:"Fraunces",Georgia,serif;--ui:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 var(--ui);-webkit-font-smoothing:antialiased;min-height:100svh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--disp);font-weight:650;line-height:1.05;letter-spacing:-.015em}
+em{font-style:italic;font-weight:500;color:var(--ac)}
+header{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+header img{width:32px;height:auto}
+header b{font:650 22px var(--disp);flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
+.pill svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;margin:6px 0 18px;padding:22px 20px;border-radius:22px;overflow:hidden;background:var(--forest);color:#f7f1e5}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(200,70,31,.55),transparent 70%);pointer-events:none}
+.hi{opacity:.8;font-weight:500}
+.hero h1{font-size:clamp(32px,8.5vw,48px);margin:4px 0 10px}
+.hero .when{font-size:14px;opacity:.9;margin-bottom:12px}
+.svs{display:flex;flex-wrap:wrap;gap:6px}
+.svs span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(247,241,229,.12);border:1px solid rgba(247,241,229,.25)}
+.now{display:flex;align-items:center;gap:16px;margin-top:20px;position:relative;z-index:1}
+.ring{--p:0;width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#ef8a5e calc(var(--p)*1%),rgba(247,241,229,.18) 0);transition:--p 1s}
+.ring div{width:70px;height:70px;border-radius:50%;background:var(--forest);display:grid;place-items:center;font:650 24px var(--disp)}
+.now small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ef8a5e;font-weight:700}
+.now b{display:block;font:650 26px/1.05 var(--disp);margin:4px 0}
+.now span{font-size:13px;opacity:.8}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef8a5e;margin-right:6px;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.crew{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(247,241,229,.18);font-size:14px;position:relative;z-index:1}
+.crew svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.banner{border-radius:18px;padding:18px;margin-bottom:18px;display:grid;gap:12px}
+.banner.ok{background:rgba(45,106,79,.1);border:1px solid rgba(45,106,79,.45)}
+.banner.thx{background:rgba(200,70,31,.08);border:1px solid rgba(200,70,31,.35)}
+.banner h2{font-size:28px}
+.banner p{color:var(--tx2)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;text-align:center}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.ink{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.sec{margin:24px 0}
+.sec>h3{font-size:24px;margin-bottom:12px}
+.check{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+.check li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--tx2)}
+.check li:last-child{border:0}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;border:2px solid var(--ac)}
+.check b{color:var(--tx)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.strip a{flex:none;width:150px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);position:relative;background:var(--panel2)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip a span{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:999px}
+.steps{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px 4px}
+.steps li{position:relative;padding:0 0 20px 36px}
+.steps li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li>i{position:absolute;left:1px;top:1px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.steps li.d>i{background:var(--ac);border-color:var(--ac)}
+.steps li.d>i::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.steps li.d::before{background:var(--ac)}
+.steps li.cur>i{border-color:var(--ac);box-shadow:0 0 0 6px rgba(200,70,31,.16)}
+.steps li.cur>i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ac);animation:pl 1.4s infinite}
+.steps b{display:block;font-size:16px}
+.steps li.n b{color:var(--mu);font-weight:500}
+.steps .t{font-size:12px;color:var(--mu)}
+.steps .note{margin-top:4px;font-size:14px;color:var(--tx2)}
+.ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ph a{width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contact .btn{min-height:54px}
+.contact .full{grid-column:1/-1}
+.fine{font-size:12px;color:var(--mu);text-align:center;margin:26px 0 30px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.lb img{max-width:100%;max-height:82svh;border-radius:12px}
+.lb p{color:#ddd;font-size:14px}
+.state{min-height:70svh;display:grid;place-content:center;text-align:center;gap:10px;padding:20px}
+.state h2{font-size:32px}
+.spin{width:30px;height:30px;margin:auto;border-radius:50%;border:3px solid rgba(0,0,0,.1);border-top-color:var(--ac);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:fd .5s both}@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/movester-mark.png" alt=""><b>Movester</b><a class="pill" href="tel:+14372692714"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a></header>
+  <main id="m"><div class="state"><div class="spin"></div></div></main>
+</div>
+<script>
+(() => {
+  const m = document.getElementById('m');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const id = (location.pathname.match(/\/t\/([\w-]+)/) || [])[1] || new URLSearchParams(location.search).get('k');
+  const WA = 'https://wa.me/14372692714', TEL = 'tel:+14372692714';
+  const when = iso => new Date(iso).toLocaleString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const ago = iso => { const mn = (Date.now() - new Date(iso)) / 6e4; return mn < 1 ? 'just now' : mn < 60 ? Math.round(mn) + ' min ago' : mn < 1440 ? Math.round(mn / 60) + ' h ago' : Math.round(mn / 1440) + ' days ago'; };
+  const localISO = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString('en-CA'); };
+  const dayName = s => !s ? '' : s === localISO() ? 'Today' : s === localISO(1) ? 'Tomorrow' : new Date(s + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+  const truckSvg = '<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+  let data = null, lastJson = '';
+  const photo = pid => `/api/track/${id}/photo/${pid}`;
+  function checklist(d) {
+    const has = x => (d.extras || []).includes(x);
+    const items = [
+      ['Parking', 'Keep a spot free for the truck as close to the door as you can, at both places.'],
+      ['Elevator', 'If your building has one, book it (or the loading dock) for the move window.'],
+      has('Packing') ? ['Packing', 'We bring the boxes and pack for you. Set aside anything you want to carry yourself.'] : ['Boxes', 'Pack and close every box, and write the room on the side. Loose items slow the move down.'],
+      ['Keep with you', 'Valuables, documents, medicines, keys and chargers. They should not go in the truck.'],
+      ['Fridge', 'Empty it and wipe it down the night before.'],
+      has('Furniture assembly') ? ['Furniture', 'We take apart and put back the furniture you told us about. Point out anything new on the day.'] : ['Furniture', 'Beds and tables that need taking apart? Tell us before move day so we bring the tools.']
+    ];
+    return `<ul class="check">${items.map(([b, t]) => `<li><span><b>${b}.</b> ${t}</span></li>`).join('')}</ul>`;
+  }
+  function render(d) {
+    const last = d.stages.length - 1, cur = d.stages[d.current];
+    const photos = []; d.stages.forEach(s => s.photos.forEach(p => photos.push({ p, label: s.label })));
+    const status = d.complete ? 'Move complete' : !d.started ? (d.stages[1].at ? 'Confirmed' : 'Booked') : cur.label;
+    const small = d.complete ? 'All done' : d.started ? 'Right now' : 'Your move';
+    const steps = d.stages.map((s, i) => {
+      const cls = s.at ? 'd' : (i === d.current && !d.complete && d.started) ? 'cur' : 'n';
+      return `<li class="${cls}"><i></i><b>${esc(s.label)}</b><span class="t">${s.at ? when(s.at) : cls === 'cur' ? 'In progress now' : ''}</span>${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}${s.photos.length ? `<div class="ph">${s.photos.map(p => `<a href="${photo(p)}" data-lb="${esc(s.label)}"><img src="${photo(p)}" alt="${esc(s.label)}" loading="lazy"></a>`).join('')}</div>` : ''}</li>`;
+    }).join('');
+    const crewLine = [d.crew && 'Your crew: <b>' + esc(d.crew) + '</b>', d.truck && esc(d.truck)].filter(Boolean).join(' · ');
+    const share = encodeURIComponent('I moved with Movester and they were great. Here is their number if you need movers: +1 437-269-2714 (movestermoving.ca)');
+    m.innerHTML = `<div class="fade">
+      <section class="hero"><div class="hi">Hi ${esc(d.first || 'there')}, here's your move</div><h1>${esc(d.title)}</h1>
+        <div class="when">${esc(dayName(d.date))}${d.window ? ' · crew arrives ' + esc(d.window) : ''}</div>
+        <div class="svs">${[d.size, ...(d.extras || [])].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('')}</div>
+        <div class="now"><div class="ring" style="--p:${d.progress}"><div>${d.progress}%</div></div><div><small>${small}</small><b>${esc(status)}</b>
+          <span><span class="dot"></span>Updated ${ago(d.updatedAt)}</span></div></div>
+        ${crewLine ? `<div class="crew">${truckSvg}<span>${crewLine}</span></div>` : ''}</section>
+      ${d.current === 2 && !d.complete ? `<section class="banner ok"><h2>Almost go time</h2><p>On move day this page changes the moment the crew heads your way. Keep your phone close.</p></section>` : ''}
+      ${d.complete ? `<section class="banner thx"><h2>Welcome home, ${esc(d.first || 'friend')}!</h2><p>Thanks for moving with us. If the crew did a good job, a quick Google review helps our small team a lot.</p><a class="btn ink" href="${esc(d.reviewUrl)}" target="_blank" rel="noopener">★ Leave a Google review</a><a class="btn" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Know someone moving? Share us</a></section>` : ''}
+      ${!d.started ? `<section class="sec"><h3>Getting <em>ready</em></h3>${checklist(d)}</section>` : ''}
+      ${photos.length ? `<section class="sec"><h3>Latest <em>photos</em></h3><div class="strip">${photos.slice().reverse().map(x => `<a href="${photo(x.p)}" data-lb="${esc(x.label)}"><img src="${photo(x.p)}" alt="${esc(x.label)}" loading="lazy"><span>${esc(x.label)}</span></a>`).join('')}</div></section>` : ''}
+      <section class="sec"><h3>Every <em>step</em></h3><ol class="steps">${steps}</ol></section>
+      <section class="sec"><h3>Questions?</h3><div class="contact"><a class="btn wa" href="${WA}?text=${encodeURIComponent('Hi Movester! A question about my move (' + d.title + '):')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="${TEL}">Call</a><a class="btn full" href="https://movestermoving.ca" target="_blank" rel="noopener">movestermoving.ca</a></div></section>
+      <p class="fine">This page updates on its own. Keep the link private: anyone with it can see your move's progress.</p></div>`;
+  }
+  async function load() {
+    try {
+      const r = await fetch('/api/track/' + encodeURIComponent(id), { cache: 'no-store' });
+      if (r.status === 404) { m.innerHTML = '<div class="state"><h2>Link not found</h2><p style="color:var(--mu)">This tracker link has expired or was typed wrong. Message us and we\'ll send it again.</p><a class="btn wa" href="' + WA + '">WhatsApp Movester</a></div>'; return false; }
+      const txt = await r.text();
+      if (txt !== lastJson) { lastJson = txt; data = JSON.parse(txt); render(data); document.title = (data.complete ? 'Move complete' : data.progress + '%') + ' · Your move with Movester'; }
+    } catch (e) { if (!data) m.innerHTML = '<div class="state"><h2>Can\'t load right now</h2><p style="color:var(--mu)">Check your connection and refresh.</p></div>'; }
+    return true;
+  }
+  if (!id) { m.innerHTML = '<div class="state"><h2>Missing link</h2><p style="color:var(--mu)">Open the tracker link Movester sent you.</p></div>'; return; }
+  load().then(ok => { if (ok) setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && data) load(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-lb]'); if (!a) return; e.preventDefault();
+    const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = `<img src="${a.href}" alt=""><p>${a.dataset.lb} · tap to close</p>`; lb.onclick = () => lb.remove(); document.body.appendChild(lb);
+  });
+})();
+</script>
+</body>
+</html>
